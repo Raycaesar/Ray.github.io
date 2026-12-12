@@ -1,0 +1,856 @@
+@charset "UTF-8";
+/* Ray Logic Lab — Tokyo Night × Hyperspace-inspired layout.
+   Original implementation; visual reference: https://html5up.net/hyperspace */
+html[data-rl-hyper] {
+  --hy-rail: 16.5rem;
+  --hy-pad: clamp(2rem, 5vw, 6rem);
+  --hy-width: 76rem;
+  --hy-bg: #1a1b26;
+  --hy-rail-bg: #161722;
+  --hy-band-a: #202334;
+  --hy-band-b: #24283b;
+  --hy-band-c: #1d2636;
+  --hy-feature: #262b40;
+  --hy-ink: #c0caf5;
+  --hy-muted: #a9b1d6;
+  --hy-line: #414868;
+  --hy-accent: #7aa2f7;
+  --hy-secondary: #a99bdb;
+  --hy-link: #9ac9ec;
+  --hy-on: #151725;
+  --hy-pattern: rgba(122,162,247,.105);
+  --hy-glow: rgba(122,162,247,.12);
+}
+
+html[data-rl-hyper][data-rl-theme=light] {
+  --hy-bg: #e9eaf3;
+  --hy-rail-bg: #f1f2f8;
+  --hy-band-a: #edf0f8;
+  --hy-band-b: #e1e6f2;
+  --hy-band-c: #e5edf4;
+  --hy-feature: #f3f5fb;
+  --hy-ink: #343b58;
+  --hy-muted: #535d7a;
+  --hy-line: #bdc6dc;
+  --hy-accent: #3459a5;
+  --hy-secondary: #6953a2;
+  --hy-link: #265c8a;
+  --hy-on: #fff;
+  --hy-pattern: rgba(52,89,165,.12);
+  --hy-glow: rgba(52,89,165,.08);
+}
+
+html[data-rl-hyper][data-rl-theme] {
+  --paper: var(--hy-bg);
+  --panel: var(--hy-feature);
+  --panel-solid: var(--hy-feature);
+  --panel-soft: var(--hy-band-a);
+  --ink: var(--hy-ink);
+  --muted: var(--hy-muted);
+  --accent: var(--hy-accent);
+  --accent-strong: var(--hy-accent);
+  --accent-soft: var(--hy-band-b);
+  --blue: var(--hy-link);
+  --link: var(--hy-link);
+  --line: var(--hy-line);
+  --violet: var(--hy-secondary);
+  --rl-on-accent: var(--hy-on);
+  --gold: var(--hy-accent);
+  --green: var(--hy-link);
+  scroll-padding-top: 0;
+}
+
+html[data-rl-hyper][data-rl-theme] body {
+  background: var(--hy-bg);
+  color: var(--hy-ink);
+  padding-left: var(--hy-rail);
+}
+
+html[data-rl-hyper][data-rl-theme] .site-header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--hy-rail);
+  height: 100dvh;
+  z-index: 40;
+  overflow-y: auto;
+  background: var(--hy-rail-bg);
+  border: 0;
+  border-right: 1px solid var(--hy-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2.25rem;
+  min-height: 100%;
+  max-width: none;
+  padding: 2rem 1.5rem;
+}
+
+html[data-rl-hyper][data-rl-theme] .brand {
+  text-align: right;
+  white-space: normal;
+  font: 700 1.12rem/1.5 system-ui, "Noto Sans SC", sans-serif;
+  letter-spacing: 0.015em;
+  color: var(--hy-ink);
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a {
+  position: relative;
+  padding: 0.8rem 0.1rem;
+  text-align: right;
+  font: 650 0.76rem/1.4 system-ui, "Noto Sans SC", sans-serif;
+  letter-spacing: 0.075em;
+  color: var(--hy-muted);
+  border-bottom: 1px solid var(--hy-line);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+html[data-rl-hyper][data-rl-theme] body.lang-en .nav-links a {
+  text-transform: uppercase;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--hy-secondary), var(--hy-accent));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a.rl-here,
+html[data-rl-hyper][data-rl-theme] .nav-links a:hover {
+  color: var(--hy-ink);
+  text-decoration: none;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a.rl-here::after,
+html[data-rl-hyper][data-rl-theme] .nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a.rl-active:not(.rl-here):not(:hover) {
+  color: var(--hy-muted);
+  text-decoration: none;
+}
+
+html[data-rl-hyper][data-rl-theme] .language-tabs {
+  align-self: flex-end;
+  background: var(--hy-band-a);
+  margin-top: 1rem;
+}
+
+html[data-rl-hyper][data-rl-theme] .rl-theme-toggle {
+  align-self: flex-end;
+}
+
+html[data-rl-hyper][data-rl-theme] .rl-search-trigger {
+  align-self: stretch;
+  background: transparent;
+  color: var(--hy-muted);
+}
+
+html[data-rl-hyper] .hy-menu {
+  display: none;
+}
+
+html[data-rl-hyper][data-rl-theme] main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-rl-hyper][data-rl-theme] .hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  min-height: 92svh;
+  margin: 0;
+  padding: var(--hy-pad);
+  background: radial-gradient(ellipse at 100% 0%, var(--hy-glow), transparent 65%), var(--hy-band-b);
+  overflow: hidden;
+  border-bottom: 1px solid var(--hy-line);
+}
+
+html[data-rl-hyper][data-rl-theme] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(145deg, transparent 0 13rem, var(--hy-pattern) 13rem calc(13rem + 1px), transparent calc(13rem + 1px) 21rem), repeating-linear-gradient(34deg, transparent 0 18rem, var(--hy-pattern) 18rem calc(18rem + 1px), transparent calc(18rem + 1px) 29rem);
+  mask-image: linear-gradient(90deg, transparent 2%, #000 95%);
+}
+
+html[data-rl-hyper][data-rl-theme] .hero-card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+html[data-rl-hyper][data-rl-theme] .hero-card::before, html[data-rl-hyper][data-rl-theme] .hero-card::after {
+  display: none;
+}
+
+html[data-rl-hyper][data-rl-theme] .hero h1 {
+  font: 750 clamp(2.7rem, 5.7vw, 5rem)/1.08 system-ui, "Noto Sans SC", sans-serif;
+  letter-spacing: -0.04em;
+  margin: 1rem 0;
+  color: var(--hy-ink);
+}
+
+html[data-rl-hyper][data-rl-theme] .hero .eyebrow {
+  padding: 0;
+  background: transparent;
+  color: var(--hy-accent);
+  letter-spacing: 0.06em;
+}
+
+html[data-rl-hyper][data-rl-theme] .hero .subtitle {
+  color: var(--hy-ink);
+  font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+}
+
+html[data-rl-hyper][data-rl-theme] .hero .intro {
+  color: var(--hy-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 70ch;
+}
+
+html[data-rl-hyper][data-rl-theme] .side-card {
+  background: color-mix(in srgb, var(--hy-feature) 78%, transparent);
+  border: 1px solid var(--hy-line);
+  border-radius: 2px;
+  box-shadow: none;
+  backdrop-filter: blur(5px);
+  padding: 1.5rem;
+}
+
+html[data-rl-hyper][data-rl-theme] .fact {
+  border-left: 2px solid var(--hy-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] .button, html[data-rl-hyper][data-rl-theme] .button.soft {
+  padding: 0.7rem 1.05rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--hy-line);
+  color: var(--hy-ink);
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+html[data-rl-hyper][data-rl-theme] .button.primary {
+  color: var(--hy-on);
+  background: var(--hy-accent);
+  border-color: var(--hy-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] .button:hover {
+  border-color: var(--hy-accent);
+  background: var(--hy-feature);
+  color: var(--hy-ink);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] {
+  margin: 0;
+  padding: var(--hy-pad);
+  border: 0;
+  border-bottom: 1px solid var(--hy-line);
+  border-radius: 0;
+  background: var(--hy-band-a);
+  box-shadow: none;
+  backdrop-filter: none;
+  scroll-margin-top: 0;
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id]:nth-of-type(3n+2) {
+  background: var(--hy-band-b);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id]:nth-of-type(3n) {
+  background: var(--hy-band-c);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] > * {
+  max-width: var(--hy-width);
+  margin-inline: auto;
+}
+
+html[data-rl-hyper][data-rl-theme] .section-head {
+  border-bottom: 1px solid var(--hy-line);
+  padding-bottom: 1.35rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+html[data-rl-hyper][data-rl-theme] .section-head h2 {
+  font: 700 clamp(1.75rem, 3.2vw, 2.7rem)/1.2 system-ui, "Noto Sans SC", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+html[data-rl-hyper][data-rl-theme] .section-icon {
+  background: transparent;
+  color: var(--hy-accent);
+  border-color: var(--hy-line);
+  border-radius: 50%;
+}
+
+html[data-rl-hyper][data-rl-theme] #research .grid,
+html[data-rl-hyper][data-rl-theme] #projects .grid,
+html[data-rl-hyper][data-rl-theme] .resources {
+  gap: 1px;
+  background: var(--hy-line);
+  border: 1px solid var(--hy-line);
+}
+
+html[data-rl-hyper][data-rl-theme] :is(.topic, .project, .resource-card) {
+  background: var(--hy-feature);
+  border: 0;
+  border-radius: 0;
+  padding: clamp(1.2rem, 2.7vw, 2rem);
+  box-shadow: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+html[data-rl-hyper][data-rl-theme] :is(.topic, .project, .resource-card):nth-child(n) {
+  border: 0;
+}
+
+html[data-rl-hyper][data-rl-theme] :is(.topic, .project, .resource-card):hover {
+  transform: none;
+  background: color-mix(in srgb, var(--hy-feature) 92%, var(--hy-accent));
+  box-shadow: inset 0 2px 0 var(--hy-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] :is(.topic, .project, .resource-card) h3 {
+  font: 700 1.17rem/1.45 system-ui, "Noto Sans SC", sans-serif;
+  color: var(--hy-ink);
+}
+
+html[data-rl-hyper][data-rl-theme] .entry {
+  padding: 1.15rem 0;
+}
+
+html[data-rl-hyper][data-rl-theme] .entry-title {
+  font-size: 1.08rem;
+}
+
+html[data-rl-hyper][data-rl-theme] .details-grid > details {
+  background: var(--hy-feature);
+  border: 1px solid var(--hy-line);
+  border-radius: 4px;
+}
+
+html[data-rl-hyper][data-rl-theme] .details-grid > details:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+html[data-rl-hyper][data-rl-theme] .tag {
+  border-radius: 3px;
+}
+
+html[data-rl-hyper][data-rl-theme] .rl-progress {
+  left: var(--hy-rail);
+  width: calc(100% - var(--hy-rail));
+}
+
+html[data-rl-hyper][data-rl-theme] footer {
+  max-width: none;
+  padding: 2rem var(--hy-pad);
+  background: var(--hy-rail-bg);
+}
+
+html[data-rl-hyper][data-rl-theme] :focus-visible {
+  outline: 2px solid var(--hy-accent);
+  outline-offset: 4px;
+}
+
+html[data-rl-hyper][data-rl-theme] .hy-reveal {
+  animation: hy-reveal 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes hy-reveal {
+  from {
+    opacity: 0.6;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1350px) {
+  html[data-rl-hyper][data-rl-theme] .hero {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+  html[data-rl-hyper][data-rl-theme] .side-card .fact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1100px) {
+  html[data-rl-hyper] {
+    --hy-pad: clamp(1.5rem,5vw,3.2rem);
+  }
+  html[data-rl-hyper][data-rl-theme] body {
+    padding-left: 0;
+  }
+  html[data-rl-hyper][data-rl-theme] .site-header {
+    position: sticky;
+    top: 0;
+    inset-inline: auto;
+    width: 100%;
+    height: auto;
+    max-height: 85dvh;
+    overflow-y: auto;
+    border: 0;
+    border-bottom: 1px solid var(--hy-line);
+  }
+  html[data-rl-hyper][data-rl-theme] .nav {
+    padding: 0.8rem 1.2rem;
+    min-height: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .brand {
+    text-align: left;
+  }
+  html[data-rl-hyper][data-rl-theme] .nav-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.6rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .nav-links {
+    flex: 1 0 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    order: 9;
+  }
+  html[data-rl-hyper][data-rl-theme] .nav-links a {
+    padding: 0.4rem 0.1rem;
+    text-align: left;
+    font-size: 0.8rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .language-tabs {
+    align-self: center;
+    margin-top: 0;
+  }
+  html[data-rl-hyper][data-rl-theme] .rl-theme-toggle, html[data-rl-hyper][data-rl-theme] .rl-search-trigger {
+    align-self: center;
+  }
+  html[data-rl-hyper][data-rl-menu] .hy-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--hy-line);
+    border-radius: 4px;
+    background: var(--hy-rail-bg);
+    color: var(--hy-ink);
+    font: inherit;
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  html[data-rl-hyper][data-rl-menu=closed] .nav-links {
+    display: none;
+  }
+  html[data-rl-hyper][data-rl-menu=open] .nav-links {
+    animation: hy-reveal 0.23s ease both;
+  }
+  html[data-rl-hyper][data-rl-theme] .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-block: 3rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .rl-progress {
+    left: 0;
+    width: 100%;
+  }
+  html[data-rl-hyper][data-rl-theme] main > section[id] {
+    scroll-margin-top: 8rem;
+  }
+}
+@media (max-width: 560px) {
+  html[data-rl-hyper][data-rl-theme] .hero .intro {
+    font-size: 0.98rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .hero h1 {
+    font-size: 2.8rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .section-head {
+    gap: 0.5rem;
+  }
+  html[data-rl-hyper][data-rl-theme] .nav-right {
+    gap: 0.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-rl-hyper][data-rl-theme] {
+    scroll-behavior: auto;
+  }
+  html[data-rl-hyper][data-rl-theme] *, html[data-rl-hyper][data-rl-theme] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  html[data-rl-hyper][data-rl-theme] body {
+    padding-left: 0;
+    background: white !important;
+  }
+  html[data-rl-hyper][data-rl-theme] .site-header, html[data-rl-hyper] .hy-menu {
+    display: none;
+  }
+  html[data-rl-hyper][data-rl-theme] .hero {
+    display: block;
+    min-height: auto;
+  }
+  html[data-rl-hyper][data-rl-theme] .hero::before {
+    display: none;
+  }
+  html[data-rl-hyper][data-rl-theme] main > section[id], html[data-rl-hyper][data-rl-theme] .hero, html[data-rl-hyper][data-rl-theme] .side-card, html[data-rl-hyper][data-rl-theme] :is(.topic, .project, .resource-card, footer) {
+    background: white !important;
+    color: black !important;
+  }
+  html[data-rl-hyper][data-rl-theme] {
+    --hy-ink:#111;
+    --hy-muted:#333;
+    --hy-accent:#333;
+    --hy-link:#111;
+    --hy-line:#ccc;
+    --hy-bg:#fff;
+    --hy-feature:#fff;
+    --hy-band-a:#fff;
+    --hy-band-b:#fff;
+    --hy-band-c:#fff;
+  }
+}
+/* V4: maritime palette, section-specific surfaces, staggered reveals. */
+html[data-rl-hyper] {
+  --hy-bg:#16304a;
+  --hy-rail-bg:#0e1c2c;
+  --hy-band-a:#234652;
+  --hy-band-b:#20364d;
+  --hy-band-c:#344659;
+  --hy-feature:#28445e;
+  --hy-ink:#eef3f8;
+  --hy-muted:#c0ceda;
+  --hy-line:#496078;
+  --hy-accent:#a2c8f0;
+  --hy-secondary:#a3d4cd;
+  --hy-link:#b3d9f3;
+  --hy-on:#122438;
+  --hy-pattern:rgba(171,208,239,.18);
+  --hy-glow:rgba(108,174,222,.18);
+  --hy-open:#132d46;
+  --hy-hero-start:#1b4163;
+  --hy-hero-end:#122b43;
+  --hy-research:#234652;
+  --hy-research-card:#2d525e;
+  --hy-research-accent:#a3d4cd;
+  --hy-publications:#20364d;
+  --hy-publications-card:#2b435b;
+  --hy-publications-accent:#dfc18d;
+  --hy-talks:#344659;
+  --hy-talks-card:#405368;
+  --hy-talks-accent:#afcce6;
+  --hy-teaching:#263f40;
+  --hy-teaching-card:#314d4e;
+  --hy-teaching-accent:#b5d3b9;
+  --hy-projects:#1b3d55;
+  --hy-projects-card:#254c65;
+  --hy-projects-accent:#91c9e5;
+  --hy-interests:#3a414b;
+  --hy-interests-card:#454e59;
+  --hy-interests-accent:#dcc2a4;
+  --hy-contact:#152b40;
+  --hy-contact-card:#213b51;
+  --hy-contact-accent:#91bce9;
+}
+
+html[data-rl-hyper][data-rl-theme=light] {
+  --hy-bg:#e9eff5;
+  --hy-rail-bg:#f4f7fa;
+  --hy-feature:#f8fafc;
+  --hy-band-a:#dcece9;
+  --hy-band-b:#e1eaf3;
+  --hy-band-c:#e5eaf0;
+  --hy-ink:#172c40;
+  --hy-muted:#40566a;
+  --hy-line:#aabccd;
+  --hy-accent:#285b89;
+  --hy-secondary:#2c6a65;
+  --hy-link:#185a88;
+  --hy-on:#fff;
+  --hy-pattern:rgba(40,91,137,.17);
+  --hy-glow:rgba(40,91,137,.12);
+  --hy-open:#dbe8f3;
+  --hy-hero-start:#d4e4f1;
+  --hy-hero-end:#eef4f9;
+  --hy-research:#dcece9;
+  --hy-research-card:#edf6f3;
+  --hy-research-accent:#245e59;
+  --hy-publications:#e1eaf3;
+  --hy-publications-card:#f1f5f9;
+  --hy-publications-accent:#77531e;
+  --hy-talks:#e5eaf0;
+  --hy-talks-card:#f3f6f9;
+  --hy-talks-accent:#345e87;
+  --hy-teaching:#dfebe4;
+  --hy-teaching-card:#f0f6f0;
+  --hy-teaching-accent:#315e42;
+  --hy-projects:#dbeaf3;
+  --hy-projects-card:#eef5fa;
+  --hy-projects-accent:#1d5c81;
+  --hy-interests:#eee9e2;
+  --hy-interests-card:#faf7f2;
+  --hy-interests-accent:#775333;
+  --hy-contact:#e2eaf2;
+  --hy-contact-card:#f3f7fa;
+  --hy-contact-accent:#285b89;
+}
+
+html[data-rl-hyper][data-rl-theme] .hero {
+  background: radial-gradient(ellipse at 90% 12%, var(--hy-glow), transparent 60%), linear-gradient(125deg, var(--hy-hero-start), var(--hy-hero-end));
+}
+
+html[data-rl-hyper][data-rl-theme] .hero::before {
+  background: repeating-linear-gradient(144deg, transparent 0 10rem, var(--hy-pattern) 10rem calc(10rem + 1px), transparent calc(10rem + 1px) 19rem), repeating-linear-gradient(32deg, transparent 0 14rem, var(--hy-pattern) 14rem calc(14rem + 1px), transparent calc(14rem + 1px) 23rem);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 86%);
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a {
+  padding-inline: 0.7rem;
+  border-radius: 3px 3px 0 0;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a.rl-here {
+  background: var(--hy-open);
+  color: var(--hy-ink);
+  text-decoration: none;
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a:hover {
+  background: color-mix(in srgb, var(--hy-open) 65%, transparent);
+}
+
+html[data-rl-hyper][data-rl-theme] .nav-links a::after {
+  background: linear-gradient(90deg, var(--hy-secondary), var(--hy-accent));
+}
+
+html[data-rl-hyper][data-rl-theme] .button.primary {
+  background: var(--hy-accent);
+  color: var(--hy-on);
+}
+
+html[data-rl-hyper][data-rl-theme] .rl-command, html[data-rl-hyper][data-rl-theme] .rl-command input {
+  background: var(--hy-open);
+  color: var(--hy-ink);
+}
+
+html[data-rl-hyper][data-rl-theme] .rl-command li a:hover {
+  background: var(--hy-feature);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#research {
+  --hy-section:var(--hy-research);
+  --hy-section-card:var(--hy-research-card);
+  --hy-section-accent:var(--hy-research-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#publications {
+  --hy-section:var(--hy-publications);
+  --hy-section-card:var(--hy-publications-card);
+  --hy-section-accent:var(--hy-publications-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#talks {
+  --hy-section:var(--hy-talks);
+  --hy-section-card:var(--hy-talks-card);
+  --hy-section-accent:var(--hy-talks-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#teaching {
+  --hy-section:var(--hy-teaching);
+  --hy-section-card:var(--hy-teaching-card);
+  --hy-section-accent:var(--hy-teaching-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#projects {
+  --hy-section:var(--hy-projects);
+  --hy-section-card:var(--hy-projects-card);
+  --hy-section-accent:var(--hy-projects-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#interests {
+  --hy-section:var(--hy-interests);
+  --hy-section-card:var(--hy-interests-card);
+  --hy-section-accent:var(--hy-interests-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section#contact {
+  --hy-section:var(--hy-contact);
+  --hy-section-card:var(--hy-contact-card);
+  --hy-section-accent:var(--hy-contact-accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] {
+  --hy-feature:var(--hy-section-card,var(--hy-band-a));
+  --panel:var(--hy-feature);
+  --panel-soft:var(--hy-section,var(--hy-band-a));
+  --accent:var(--hy-section-accent,var(--hy-accent));
+  --accent-strong:var(--accent);
+  --gold:var(--accent);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--hy-section, var(--hy-band-a)) 91%, var(--hy-section-accent, var(--hy-accent))), var(--hy-section, var(--hy-band-a)) 60%);
+  border-bottom: 1px solid color-mix(in srgb, var(--hy-section-accent, var(--hy-accent)) 22%, var(--hy-section, var(--hy-band-a)));
+  padding-block: clamp(3rem, 6vw, 6.5rem);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] .section-head {
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] .section-head h2 {
+  color: var(--hy-ink);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] .section-icon {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] :is(.topic, .project, .resource-card) {
+  background: var(--hy-feature);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] :is(.topic, .project, .resource-card):hover {
+  background: color-mix(in srgb, var(--hy-feature) 89%, var(--accent));
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] .date {
+  color: var(--accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] details {
+  background: var(--hy-feature);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] details[open] {
+  background: var(--hy-open);
+  border-color: var(--accent);
+}
+
+html[data-rl-hyper][data-rl-theme] main > section[id] details[open] > :not(summary) {
+  animation: hy-detail-in 0.48s ease-out both;
+}
+
+@keyframes hy-detail-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* The old whole-section reveal is too subtle and competes with the new child animations. */
+html[data-rl-hyper][data-rl-theme] main > section.rl-enter {
+  animation: none;
+}
+
+html[data-rl-hyper][data-rl-theme] [data-hy-reveal=pending] {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+html[data-rl-hyper][data-rl-theme] [data-hy-reveal=shown] {
+  animation: hy-v4-reveal 0.88s cubic-bezier(0.18, 0.72, 0.22, 1) both;
+  animation-delay: var(--hy-delay, 0ms);
+}
+
+html[data-rl-hyper][data-rl-theme] [data-hy-reveal]:focus-within {
+  opacity: 1;
+  translate: none;
+  animation: none;
+}
+
+@keyframes hy-v4-reveal {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  html[data-rl-hyper][data-rl-theme] [data-hy-reveal] {
+    opacity: 1;
+    translate: none;
+    animation: none !important;
+  }
+}
+@media print {
+  html[data-rl-hyper][data-rl-theme] main > section[id] {
+    background: white !important;
+    --hy-feature:#fff;
+    --accent:#333;
+  }
+  html[data-rl-hyper][data-rl-theme] main > section[id] details[open] {
+    background: #fff;
+  }
+}
+html[data-rl-hyper][data-rl-theme] main > section[id]:is(#research, #publications, #talks, #teaching, #projects, #interests, #contact) {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--hy-section) 91%, var(--accent)), var(--hy-section) 60%);
+}
+
+@media print {
+  html[data-rl-hyper][data-rl-theme] main > section[id]:is(#research, #publications, #talks, #teaching, #projects, #interests, #contact) {
+    background: white !important;
+  }
+}
