@@ -10,8 +10,12 @@
 }
 html[data-rl-theme="dark"] {
   color-scheme: dark;
-  @include palette(#14191f,#1c242c,#222b34,#eae7df,#b0bac3,#39454f,#d4b082,#9bcbd0,#171b20,#302c29,#a2d5b4,#e6a6b2,#c5b8eb);
-  --shadow: 0 10px 36px rgba(0,0,0,.16);
+  @include palette(
+  #043f77, #14233b, #1c304b,
+  #e5edf7, #a0b4ce, #2c4260,
+  #8db9fc, #7edbd5, #043f77,
+  #203b58, #91d5ae, #efa8bc, #b8b5ef
+);
 }
 html[data-rl-theme="light"] {
   color-scheme: light;

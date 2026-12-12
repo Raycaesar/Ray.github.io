@@ -1,27 +1,26 @@
 html[data-rl-theme=dark] {
   color-scheme: dark;
-  --paper: #14191f;
-  --background: #14191f;
-  --background-soft: #1c242c;
-  --panel: #1c242c;
-  --panel-solid: #1c242c;
-  --panel-soft: #222b34;
-  --ink: #eae7df;
-  --text: #eae7df;
-  --muted: #b0bac3;
-  --line: #39454f;
-  --accent: #d4b082;
-  --accent-strong: #d4b082;
-  --accent-soft: #302c29;
-  --blue: #9bcbd0;
-  --link: #9bcbd0;
-  --gold: #d4b082;
-  --green: #a2d5b4;
-  --rose: #e6a6b2;
-  --violet: #c5b8eb;
-  --rl-on-accent: #171b20;
+  --paper: #043f77;
+  --background: #043f77;
+  --background-soft: #14233b;
+  --panel: #14233b;
+  --panel-solid: #14233b;
+  --panel-soft: #1c304b;
+  --ink: #e5edf7;
+  --text: #e5edf7;
+  --muted: #a0b4ce;
+  --line: #2c4260;
+  --accent: #8db9fc;
+  --accent-strong: #8db9fc;
+  --accent-soft: #203b58;
+  --blue: #7edbd5;
+  --link: #7edbd5;
+  --gold: #8db9fc;
+  --green: #91d5ae;
+  --rose: #efa8bc;
+  --violet: #b8b5ef;
+  --rl-on-accent: #043f77;
   --radius: 12px;
-  --shadow: 0 10px 36px rgba(0,0,0,.16);
 }
 
 html[data-rl-theme=light] {
