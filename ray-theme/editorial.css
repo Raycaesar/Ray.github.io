@@ -1,7 +1,7 @@
 html[data-rl-theme=dark] {
   color-scheme: dark;
-  --paper: #043f77;
-  --background: #043f77;
+  --paper: #0b1426;
+  --background: #0b1426;
   --background-soft: #14233b;
   --panel: #14233b;
   --panel-solid: #14233b;
@@ -19,7 +19,7 @@ html[data-rl-theme=dark] {
   --green: #91d5ae;
   --rose: #efa8bc;
   --violet: #b8b5ef;
-  --rl-on-accent: #043f77;
+  --rl-on-accent: #0b1426;
   --radius: 12px;
 }
 
