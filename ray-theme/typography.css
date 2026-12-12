@@ -1,0 +1,69 @@
+@import url("./fonts/ibm-plex-sans/index.css");
+@import url("./fonts/noto-sans-sc/index.css");
+
+html[data-rl-hyper][data-rl-theme] {
+  --hy-font: "IBM Plex Sans Variable",
+             "Noto Sans SC Variable",
+             "Microsoft YaHei",
+             sans-serif;
+}
+
+/* 正文 */
+html[data-rl-hyper][data-rl-theme] body {
+  font-family: var(--hy-font);
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* 主标题 */
+html[data-rl-hyper][data-rl-theme] .hero h1 {
+  font-family: var(--hy-font);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* 章节标题 */
+html[data-rl-hyper][data-rl-theme] .section-head h2 {
+  font-family: var(--hy-font);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* 研究项目与卡片标题 */
+html[data-rl-hyper][data-rl-theme]
+:is(.topic,.project,.resource-card) h3 {
+  font-family: var(--hy-font);
+  font-weight: 550;
+}
+
+/* 论文条目和介绍 */
+html[data-rl-hyper][data-rl-theme]
+:is(.entry-title,.hero .subtitle,.hero .intro) {
+  font-family: var(--hy-font);
+}
+
+/* 导航栏 */
+html[data-rl-hyper][data-rl-theme]
+:is(.brand,.nav-links a,.language-tabs button) {
+  font-family: var(--hy-font);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+/* 按钮及折叠模块 */
+html[data-rl-hyper][data-rl-theme]
+:is(button,input,select,.button,summary) {
+  font-family: var(--hy-font);
+}
+
+/* 中文标题字距 */
+html[data-rl-hyper][data-rl-theme]
+body.lang-zh :is(h1,h2,h3) {
+  letter-spacing: 0.02em;
+}
+
+/* 中文正文行距 */
+html[data-rl-hyper][data-rl-theme]
+body.lang-zh main p {
+  line-height: 1.9;
+}
